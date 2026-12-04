@@ -8,17 +8,17 @@ Developers creation with admin or developer role
 Bug creation, assignment, status update
 
 
-Initial setup
+##Initial setup
 
-git clone https://github.com/wkzgit/bugbase
+`git clone https://github.com/wkzgit/bugbase`
 
 Use personal access token as password when communicating with github for repository access
 
 
-Run
+##Run
 
 `npm run dev`
 
-If error "sh: vite: command not found", then run "npm install" to install project dependencies inside the root folder containing your package.json file, then try again.
+If error "sh: vite: command not found", then run `npm install` to install project dependencies inside the root folder containing your package.json file, then try again.
 
 http://localhost:5173/
