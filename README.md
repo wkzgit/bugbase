@@ -13,4 +13,4 @@ Use personal access token as password when communicating with github for reposit
 
 If error "sh: vite: command not found", then run `npm install` to install project dependencies inside the root folder containing your package.json file, then try again.
 
-http://localhost:5173/
+Access the application at: http://localhost:5173/
