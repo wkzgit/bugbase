@@ -17,7 +17,7 @@ Use personal access token as password when communicating with github for reposit
 
 Run
 
-npm run dev
+`npm run dev`
 
 If error "sh: vite: command not found", then run "npm install" to install project dependencies inside the root folder containing your package.json file, then try again.
 
