@@ -19,4 +19,6 @@ Run
 
 npm run dev
 
+If error "sh: vite: command not found", then run "npm install" to install project dependencies inside the root folder containing your package.json file, then try again.
+
 http://localhost:5173/
