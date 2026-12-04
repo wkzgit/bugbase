@@ -1,6 +1,4 @@
-Bug tracking system which is initially copilot generated
-
-It supports:
+Bug tracking system which is initially copilot generated. It supports:
 1. Developers creation with admin or developer role
 2. Bug creation, assignment, status update
 
