@@ -84,7 +84,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .sidebar-tip p { margin: 6px 0 12px; color: #98a4b8; font-size: 11px; line-height: 1.55; }
 .sidebar-tip button { display: flex; align-items: center; gap: 5px; padding: 0; border: 0; color: #afc0ff; background: transparent; font-size: 11px; font-weight: 600; }
 .support-link { margin: 6px 0 11px; }
-.profile { display: flex; align-items: center; gap: 10px; padding: 13px 6px 0; border-top: 1px solid #354057; }
+.profile { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 6px 0; border: 0; border-top: 1px solid #354057; color: inherit; background: transparent; text-align: left; }
+.profile:hover .profile-copy strong { color: white; }
 .profile-copy { display: grid; flex: 1; gap: 2px; }
 .profile-copy strong { color: #f3f5f9; font-size: 11px; font-weight: 600; }
 .profile-copy span { color: #8895aa; font-size: 10px; }
@@ -108,6 +109,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 kbd { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; padding: 3px 4px; border: 1px solid #e5e7ee; border-radius: 4px; color: #969dab; background: white; font: 10px "Avenir Next", "Segoe UI", sans-serif; }
 .icon-button { position: relative; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid transparent; border-radius: 7px; color: #697487; background: transparent; }
 .icon-button:hover, .icon-button.selected { border-color: #e9eaf1; background: white; }
+.profile-avatar-button { display: grid; width: 30px; height: 30px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.profile-avatar-button:hover { box-shadow: 0 0 0 3px #e9edfa; }
 .notification-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: #ef6c69; }
 .alert-anchor { position: relative; }
 .alerts-popover { position: absolute; z-index: 20; top: 44px; right: -14px; width: 310px; max-height: 370px; overflow: auto; border: 1px solid #e8eaf0; border-radius: 10px; background: white; box-shadow: 0 14px 35px #26334b21; }
@@ -120,6 +123,31 @@ kbd { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; padding: 3px
 .alert-row small { color: #98a0ac; font-size: 10px; }
 
 .content { max-width: 1440px; margin: 0 auto; padding: 32px 35px 22px; }
+.profile-card { display: flex; align-items: center; gap: 15px; margin-bottom: 18px; padding: 20px; border: 1px solid #e8eaf0; border-radius: 9px; background: white; }
+.profile-card > .avatar { flex-basis: 54px; width: 54px; height: 54px; border: 0; font-size: 15px; }
+.profile-card-copy { display: grid; flex: 1; gap: 5px; }
+.profile-card-copy h2 { margin: 0; color: #303849; font: 700 16px "Manrope", sans-serif; }
+.profile-card-copy > span { color: #8992a1; font-size: 11px; }
+.profile-account-details { display: grid; gap: 5px; padding-left: 24px; border-left: 1px solid #edf0f4; }
+.profile-account-details > span { color: #939ba8; font-size: 8px; font-weight: 700; letter-spacing: .7px; }
+.profile-account-details > strong { color: #505969; font-size: 11px; font-weight: 600; }
+.profile-work { overflow: hidden; border: 1px solid #e8eaf0; border-radius: 9px; background: white; }
+.profile-work-heading { display: flex; align-items: center; justify-content: space-between; padding: 17px 18px; border-bottom: 1px solid #f0f1f5; }
+.profile-work-heading h2 { margin: 0 0 4px; color: #303849; font: 700 14px "Manrope", sans-serif; }
+.profile-work-heading p { margin: 0; color: #949ba8; font-size: 10px; }
+.profile-work-heading > span { padding: 5px 8px; border-radius: 12px; color: #6173bd; background: #f0f3ff; font-size: 9px; font-weight: 600; }
+.profile-work-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #f0f1f5; }
+.profile-work-stats article { display: grid; gap: 5px; padding: 14px 18px; border-right: 1px solid #f0f1f5; }
+.profile-work-stats article:last-child { border-right: 0; }
+.profile-work-stats article > span { color: #8992a1; font-size: 10px; }
+.profile-work-stats article > strong { color: #303849; font: 700 19px "Manrope", sans-serif; }
+.profile-bug-list { margin: 0; padding: 0; list-style: none; }
+.profile-bug-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 18px; border-bottom: 1px solid #f0f1f5; }
+.profile-bug-list li:last-child { border-bottom: 0; }
+.profile-bug-list li > div { display: grid; min-width: 0; gap: 5px; }
+.profile-bug-list li > div > strong { overflow: hidden; color: #404858; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.profile-bug-list li > div > span { color: #959daa; font-size: 9px; }
+.profile-empty-state { padding: 32px 18px; color: #949cab; font-size: 11px; text-align: center; }
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
 .overline { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; color: #838b99; font-size: 9px; font-weight: 700; letter-spacing: 1.15px; }
 .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #51b997; box-shadow: 0 0 0 3px #51b9971c; }
@@ -339,6 +367,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .sidebar-bottom { display: flex; flex-direction: column; align-items: center; width: 100%; }
   .support-link { display: none; }
   .profile { justify-content: center; width: 44px; padding: 12px 0 0; }
+  .profile-card { flex-wrap: wrap; }
+  .profile-account-details { flex-basis: 100%; margin-top: 5px; padding: 13px 0 0; border-top: 1px solid #edf0f4; border-left: 0; }
   .topbar { height: 58px; padding: 0 14px; }
   .topbar-actions { gap: 7px; }
   .global-search { width: min(42vw, 190px); }
