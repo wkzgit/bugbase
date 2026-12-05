@@ -29,7 +29,7 @@ import {
 
 type Severity = "Critical" | "High" | "Medium" | "Low";
 type Status = "Open" | "In Progress" | "Resolved";
-type View = "overview" | "all" | "mine" | "admin";
+type View = "overview" | "all" | "mine" | "admin" | "profile";
 type Role = "Admin" | "Member";
 
 type TeamMember = {
@@ -480,19 +480,19 @@ function App() {
           <button className="nav-item support-link" onClick={() => setToast("Bug Base demo workspace")}>
             <CircleHelp size={17} /> Help &amp; support
           </button>
-          <div className="profile">
+          <button className="profile" onClick={() => selectView("profile")} aria-label="View your profile">
             <Avatar name={currentUser.name} />
-            <div className="profile-copy"><strong>{currentUser.name}</strong><span>{currentUser.role}</span></div>
+            <span className="profile-copy"><strong>{currentUser.name}</strong><span>{currentUser.role}</span></span>
             <Settings2 size={17} className="muted-icon" />
-          </div>
+          </button>
         </div>
       </aside>
 
       <main className="main-area">
         <header className="topbar">
-          <div className="breadcrumb"><span>Workspace</span><ChevronRight size={14} /><strong>{view === "admin" ? "Admin console" : view === "mine" ? "My work" : view === "all" ? "All bugs" : "Overview"}</strong></div>
+          <div className="breadcrumb"><span>Workspace</span><ChevronRight size={14} /><strong>{view === "admin" ? "Admin console" : view === "profile" ? "Profile" : view === "mine" ? "My work" : view === "all" ? "All bugs" : "Overview"}</strong></div>
           <div className="topbar-actions">
-            {view !== "admin" && (
+            {view !== "admin" && view !== "profile" && (
               <label className="global-search">
                 <Search size={16} />
                 <input aria-label="Search bugs" placeholder="Search anything..." value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} />
@@ -518,7 +518,9 @@ function App() {
                 </div>
               )}
             </div>
-            <Avatar name={currentUser.name} small />
+            <button className="profile-avatar-button" aria-label="View your profile" title="View your profile" onClick={() => selectView("profile")}>
+              <Avatar name={currentUser.name} small />
+            </button>
             <button className="icon-button sign-out-button" aria-label="Sign out" title="Sign out" onClick={signOut}>
               <LogOut size={17} />
             </button>
@@ -534,6 +536,12 @@ function App() {
               onAddMember={addTeamMember}
               onUpdateMember={updateTeamMember}
               onRemoveMember={removeTeamMember}
+            />
+          ) : view === "profile" ? (
+            <ProfilePage
+              user={currentUser}
+              bugs={bugs}
+              onViewWork={() => selectView("mine")}
             />
           ) : (
           <>
@@ -651,6 +659,78 @@ function App() {
         </div>
       )}
     </div>
+  );
+}
+
+function ProfilePage({
+  user,
+  bugs,
+  onViewWork,
+}: {
+  user: TeamMember;
+  bugs: Bug[];
+  onViewWork: () => void;
+}) {
+  const assignedBugs = bugs.filter((bug) => bug.assignee === user.name);
+  const openCount = assignedBugs.filter((bug) => bug.status === "Open").length;
+  const inProgressCount = assignedBugs.filter((bug) => bug.status === "In Progress").length;
+  const resolvedCount = assignedBugs.filter((bug) => bug.status === "Resolved").length;
+
+  return (
+    <>
+      <section className="page-heading">
+        <div>
+          <div className="overline"><span className="live-dot" /> ACCOUNT PROFILE</div>
+          <h1>Your profile</h1>
+          <p>Your account details and the work assigned to you.</p>
+        </div>
+        <button className="secondary-button" onClick={onViewWork}>View my work</button>
+      </section>
+
+      <section className="profile-card" aria-label="Account details">
+        <Avatar name={user.name} />
+        <div className="profile-card-copy">
+          <h2>{user.name}</h2>
+          <span>{user.role} · Acme, Inc.</span>
+        </div>
+        <div className="profile-account-details">
+          <span>EMAIL ADDRESS</span>
+          <strong>{user.email}</strong>
+        </div>
+      </section>
+
+      <section className="profile-work" aria-label="Assigned work">
+        <div className="profile-work-heading">
+          <div>
+            <h2>Work overview</h2>
+            <p>Bugs currently assigned to you</p>
+          </div>
+          <span>{assignedBugs.length} {assignedBugs.length === 1 ? "issue" : "issues"}</span>
+        </div>
+        <div className="profile-work-stats">
+          <article><span>Open</span><strong>{openCount}</strong></article>
+          <article><span>In progress</span><strong>{inProgressCount}</strong></article>
+          <article><span>Resolved</span><strong>{resolvedCount}</strong></article>
+        </div>
+        {assignedBugs.length > 0 ? (
+          <ul className="profile-bug-list">
+            {assignedBugs.map((bug) => (
+              <li key={bug.id}>
+                <div>
+                  <strong>{bug.title}</strong>
+                  <span>{bug.id} <span className="meta-separator">·</span> {bug.component}</span>
+                </div>
+                <span className={`details-status status-${bug.status.toLowerCase().replace(" ", "-")}`}>
+                  <span className="status-dot" />{bug.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="profile-empty-state">No bugs are assigned to you right now.</div>
+        )}
+      </section>
+    </>
   );
 }
 
