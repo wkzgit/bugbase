@@ -14,6 +14,7 @@ Use personal access token as password when communicating with GitHub for reposit
 If error "sh: vite: command not found", then run `npm install` to install project dependencies inside the root folder containing your package.json file, then try again.
 
 Access the application locally at: http://localhost:5173/
+
 It is also deployed to GitHub and accessible via https://wkzgit.github.io/bugbase/
 
 ### UI screen shots
